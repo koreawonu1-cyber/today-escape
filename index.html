@@ -109,6 +109,7 @@ function analyse(arr,N=6){const n=arr.length,sol=solveChain(arr,N);let m=(1<<n)-
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
 const GC_CODE='';// GoatCounter 사이트 코드를 넣으면 플레이·완료·공유 수만 셉니다(비어 있으면 아무것도 보내지 않음)
+const HITS='koreawonu1-cyber.github.io/today-escape';// 가입 없는 hits.sh 카운터 경로(예: 게임 주소). 기기마다 하루 한 번씩만 셉니다
 const SITE_URL='https://koreawonu1-cyber.github.io/today-escape/';// 공유 글에 붙일 게임 주소(itch.io 같은 곳에서는 게임이 안쪽 틀에서 돌아가서 직접 넣어야 함)
 const PLAT=(h=>/itch\.(zone|io)/.test(h)?'itch':/crazygames/.test(h)?'cg':/newgrounds|ungrounded/.test(h)?'ng':/gamejolt/.test(h)?'gj':/github\.io/.test(h)?'gh':/claude|localhost|^$/.test(h)?'test':'web')(location.hostname||'');
 const N=6,PAD=.04,BODY='#ff7a59',BODY2='#ff4f6d';
@@ -117,8 +118,8 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const store={get(k,d){try{const v=localStorage.getItem('te_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('te_'+k,JSON.stringify(v))}catch(e){}}};
 const opt={sfx:store.get('sfx',1),bgm:store.get('bgm',1),vib:store.get('vib',1)};
 // ---------- analytics (counts only, no personal data) ----------
-function track(ev){try{if(!GC_CODE)return;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/'+PLAT+'/'+ev,title:ev})}catch(e){}}
-if(GC_CODE){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+GC_CODE+'.goatcounter.com/count');document.head.appendChild(s)}
+function track(ev){try{if(HITS){const d=new Date(),k='te_h_'+ev+'_'+d.toDateString();if(!localStorage.getItem(k)){localStorage.setItem(k,1);new Image().src='https://hits.sh/'+HITS+'/'+ev+'.svg'}}if(!GC_CODE)return;if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'/'+PLAT+'/'+ev,title:ev})}catch(e){}}
+track('visit');if(GC_CODE){const s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://'+GC_CODE+'.goatcounter.com/count');document.head.appendChild(s)}
 // ---------- board ----------
 function board(){const enc=typeof DAYS!=='undefined'&&DAYS[seed];return analyse(enc?decode(enc):genChainRuntime(seed))}
 // ---------- audio: everything is synthesized here, no sound files ----------
